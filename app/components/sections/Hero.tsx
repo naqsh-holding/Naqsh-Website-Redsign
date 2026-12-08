@@ -158,6 +158,17 @@ export default function Hero() {
       window.addEventListener("naqsh-intro-play", playVideo, { once: true })
     }
 
+    // The hero holds the page (overflow hidden) while the film plays. If the
+    // visitor isn't at the top (a reload mid-page restores the scroll position,
+    // or a /#section link), release it right away; the film keeps playing.
+    const releaseIfScrolled = () => {
+      if (window.scrollY > 40 || window.location.hash) reveal()
+    }
+    releaseIfScrolled()
+    window.addEventListener("scroll", releaseIfScrolled, { passive: true })
+    window.addEventListener("load", releaseIfScrolled)
+    window.addEventListener("pageshow", releaseIfScrolled)
+
     video.addEventListener("timeupdate", onTimeUpdate)
     video.addEventListener("ended", freezeLastFrame)
     video.addEventListener("error", reveal)
@@ -169,6 +180,9 @@ export default function Hero() {
 
     return () => {
       cancelled = true
+      window.removeEventListener("scroll", releaseIfScrolled)
+      window.removeEventListener("load", releaseIfScrolled)
+      window.removeEventListener("pageshow", releaseIfScrolled)
       window.removeEventListener("naqsh-intro-play", playVideo)
       video.removeEventListener("timeupdate", onTimeUpdate)
       video.removeEventListener("ended", freezeLastFrame)

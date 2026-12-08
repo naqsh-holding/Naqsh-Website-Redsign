@@ -4,7 +4,7 @@ import Image from "next/image"
 import { useLocale } from "../../lib/i18n/LocaleProvider"
 
 const brands = [
-  { id: 1, name: "Pepsi", logo: "https://hel1.your-objectstorage.com/naqsh-pord/images/brands/pepsi.png", row: 1 },
+  { id: 1, name: "Pepsi", logo: "https://hel1.your-objectstorage.com/naqsh-pord/images/brands/pepsi.png", row: 1, invert: true },
   { id: 2, name: "ABIS", logo: "https://hel1.your-objectstorage.com/naqsh-pord/images/brands/abis.png", row: 1 },
   { id: 3, name: "Accenture", logo: "https://hel1.your-objectstorage.com/naqsh-pord/images/brands/accenture.png", row: 1 },
   { id: 4, name: "ADNOC", logo: "https://hel1.your-objectstorage.com/naqsh-pord/images/brands/adnoc.png", row: 1 },
@@ -50,17 +50,17 @@ function Row({ row, reverse }: { row: number; reverse?: boolean }) {
   return (
     <div className="brand-row overflow-hidden">
       <div
-        className="marquee-track flex w-max items-center gap-10 md:gap-14 lg:gap-16"
+        className="marquee-track flex w-max items-center gap-6 md:gap-14 lg:gap-16"
         style={{ animationDuration: `${36 + row * 8}s`, animationDirection: reverse ? "reverse" : "normal" }}
       >
         {loop.map((brand, index) => (
-          <div key={`${brand.id}-${index}`} className="relative h-14 w-36 flex-shrink-0 md:h-16 md:w-44 lg:h-20 lg:w-52">
+          <div key={`${brand.id}-${index}`} className="relative h-20 w-44 flex-shrink-0 md:h-16 md:w-44 lg:h-20 lg:w-52">
             <Image
               src={brand.logo}
               alt={brand.name}
               fill
-              className="object-contain opacity-90 grayscale contrast-125"
-              sizes="(max-width: 768px) 144px, (max-width: 1024px) 176px, 208px"
+              className={`object-contain opacity-90 grayscale contrast-125${"invert" in brand && brand.invert ? " invert" : ""}`}
+              sizes="(max-width: 768px) 176px, (max-width: 1024px) 176px, 208px"
               unoptimized
             />
           </div>

@@ -1,22 +1,30 @@
-import { Syne, Outfit, Noto_Sans_Arabic } from "next/font/google"
+import localFont from "next/font/local"
 
-export const syne = Syne({
-  subsets: ["latin"],
+// Naqsh brand typefaces (see brand kit "Fonts/Naqsh").
+// Display: PP Gatwick · Latin body: 29LT Zeyn · Arabic: RB.
+export const displayFont = localFont({
+  src: [{ path: "../fonts/PPGatwick-Bold.woff2", weight: "700", style: "normal" }],
   variable: "--font-display",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
+  fallback: ["Arial", "sans-serif"],
 })
 
-export const outfit = Outfit({
-  subsets: ["latin"],
+export const bodyFont = localFont({
+  src: [
+    { path: "../fonts/Zeyn-Regular.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/Zeyn-Medium.woff2", weight: "500", style: "normal" },
+  ],
   variable: "--font-body",
   display: "swap",
-  weight: ["300", "400", "500", "600"],
+  fallback: ["Arial", "sans-serif"],
 })
 
-export const notoArabic = Noto_Sans_Arabic({
-  subsets: ["arabic"],
+export const arabicFont = localFont({
+  src: [
+    { path: "../fonts/RB-Regular.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/RB-Bold.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-arabic",
   display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
+  fallback: ["Tahoma", "sans-serif"],
 })

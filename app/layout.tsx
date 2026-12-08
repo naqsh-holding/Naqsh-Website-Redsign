@@ -1,7 +1,7 @@
 import type React from "react"
 import type { Metadata } from "next"
 import "./globals.css"
-import { syne, outfit, notoArabic } from "./lib/fonts"
+import { displayFont, bodyFont, arabicFont } from "./lib/fonts"
 import { criticalCSS } from "./lib/critical-css"
 import { BASE_PATH, withBase } from "./lib/base-path"
 import BFCacheReload from "./components/ui/BFCacheReload"
@@ -99,13 +99,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${syne.variable} ${outfit.variable} ${notoArabic.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${displayFont.variable} ${bodyFont.variable} ${arabicFont.variable}`}>
       <head>
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var l=localStorage.getItem('naqsh-lang');if(l==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl';document.documentElement.setAttribute('data-locale','ar');}var p=location.pathname.replace(/\\/+$/,'')||'/';var b=${JSON.stringify(
               (BASE_PATH || "").replace(/\/+$/, "") || "/"
-            )};if(p===b){document.documentElement.setAttribute('data-hero-pending','1');if(sessionStorage.getItem('naqsh-intro-seen')!=='1'){document.documentElement.setAttribute('data-intro','1');}}}catch(e){}})();`,
+            )};if(p===b&&!location.hash){document.documentElement.setAttribute('data-hero-pending','1');if(sessionStorage.getItem('naqsh-intro-seen')!=='1'){document.documentElement.setAttribute('data-intro','1');}}}catch(e){}})();`,
           }}
         />
         <link rel="icon" href={withBase("/favicon.ico")} sizes="any" />

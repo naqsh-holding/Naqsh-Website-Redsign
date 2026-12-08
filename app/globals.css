@@ -15,8 +15,6 @@
   --bg: var(--paper);
   --fg: var(--ink);
   --radius: 0px;
-  --font-display: "Syne", sans-serif;
-  --font-body: "Outfit", sans-serif;
 
   --background: 40 18% 90%;
   --foreground: 0 0% 4%;
@@ -396,7 +394,6 @@
     margin: 4px;
     overflow: hidden;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.1);
   }
 
   .nav-link {
@@ -561,6 +558,11 @@
     .company-grid > .company-cell:not(:last-child) {
       border-inline-end: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
     }
+  }
+
+  .ceo-portrait {
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 98%);
+    mask-image: linear-gradient(to bottom, #000 70%, transparent 98%);
   }
 
   /* Fade the partner marquee into the edges instead of cutting logos off */

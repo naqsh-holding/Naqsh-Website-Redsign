@@ -57,7 +57,7 @@ export default function Companies() {
   const { t } = useLocale()
 
   return (
-    <section id="companies" className="bg-paper py-20 md:py-28 lg:py-32">
+    <section id="companies" className="bg-paper pb-10 pt-20 md:pb-14 md:pt-28 lg:pb-16 lg:pt-32">
       <div className="site-wrap">
         <div className="reveal grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
           <h2 className="display text-[clamp(2rem,4vw,3.4rem)] text-ink lg:col-span-6">{t.companies.title}</h2>
@@ -76,7 +76,7 @@ export default function Companies() {
                 href={company.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="company-tile group relative flex min-h-[200px] flex-col justify-between overflow-hidden bg-paper px-5 py-6 md:min-h-[260px] md:px-7 md:py-8"
+                className="company-tile group relative flex min-h-[200px] flex-col justify-between overflow-hidden bg-transparent px-5 py-6 md:min-h-[260px] md:px-7 md:py-8"
                 aria-label={`Visit ${company.name}`}
               >
                 <div className="company-media pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 group-focus-visible:opacity-100">

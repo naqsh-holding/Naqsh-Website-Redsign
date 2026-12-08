@@ -10,16 +10,16 @@ export default function CeoMessage() {
 
   return (
     <section id="ceo-message" className="bg-paper py-20 md:py-28 lg:py-32">
-      <div className="site-wrap grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-10 xl:gap-16">
+      <div className="site-wrap grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-10 xl:gap-16">
         <div className="reveal lg:col-span-5">
-          {/* Engraved portrait, background cut out */}
-          <div className="relative mx-auto aspect-square w-full max-w-[480px]">
+          {/* Engraved portrait, background cut out; only the bottom edge fades into the section */}
+          <div className="ceo-portrait relative mx-auto aspect-[4/5] w-[72%] max-w-[440px] sm:w-full sm:max-w-[360px] lg:max-w-[440px]">
             <Image
               src={withBase("/ceo.webp")}
               alt={t.ceo.name}
               fill
               className="object-contain"
-              sizes="(max-width: 1024px) 90vw, 480px"
+              sizes="(max-width: 1024px) 90vw, 440px"
               unoptimized
             />
           </div>
